@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whiskraft · Draw spells, defeat monster waves</title>
+<meta name="claude:search" content="The press and game page for Whiskraft, a mobile magic battle game where the player draws runes to strike monster waves and collects eight wizard heroes. It shows the video, how to play the test builds, the heroes, a fact sheet, the roadmap, the team and a press asset download, on a sky-blue game poster design.">
+<meta name="description" content="Whiskraft is a mobile magic battle game where your finger is the wand. Draw runes to strike monster waves, build streaks and collect eight wizard heroes. iOS and Android, made with Unity.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Whiskraft · Your finger is the wand">
+<meta property="og:description" content="A mobile magic battle game: draw runes to strike monster waves and collect eight wizard heroes. iOS and Android.">
+<meta property="og:url" content="https://amazingsoulgames.github.io/whiskraft/">
+<meta property="og:image" content="https://amazingsoulgames.github.io/whiskraft/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3db6e6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#3db6e6;--sky2:#8fd6f3;--deep:#2a9fd0;--ink:#10223a;--soft:#4a5d72;--orange:#f2720c;--teal:#0b8b95;--pale:#eaf7fd;--line:#d3e7f1;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0 0 .35em}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+h3{font-size:22px;font-weight:700}
+p{margin:0 0 .8em}
+a{color:var(--teal)}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,3.5vw,36px)}
+section{padding:clamp(56px,8vw,96px) 0}
+.kicker{font:800 15px Nunito;color:var(--orange);margin-bottom:6px}
+.lead{font-size:19px;max-width:62ch;color:var(--soft)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:10;background:rgb(255 255 255/.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.mark{font:800 26px "Baloo 2";color:var(--ink);text-decoration:none;flex:none}
+.bar nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{flex:none;padding:8px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.bar nav a:hover{background:var(--pale)}
+.bar nav a.cta{background:var(--orange);color:#fff}
+
+/* hero poster */
+.hero{position:relative;overflow:hidden;color:var(--ink);
+ background:radial-gradient(circle at 12% 18%,rgb(255 255 255/.45) 0 6%,transparent 22%),radial-gradient(circle at 86% 12%,rgb(255 255 255/.35) 0 5%,transparent 20%),linear-gradient(180deg,var(--sky2) 0%,var(--sky) 55%,var(--deep) 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(150px,19vw,230px)}
+#logo-slot{margin:0;font:800 clamp(64px,10vw,132px)/.92 "Baloo 2";color:#fff;text-shadow:0 5px 0 var(--ink),0 10px 28px rgb(0 0 0/.22);letter-spacing:-1px}
+#logo-slot img{max-width:min(560px,100%);height:auto}
+.hook{font:800 clamp(24px,3vw,34px)/1.15 Nunito;margin:18px 0 10px}
+.sub{font-size:19px;max-width:44ch;margin-bottom:24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:800 17px Nunito;text-decoration:none;color:var(--ink);background:#fff;box-shadow:0 4px 0 rgb(16 34 58/.25)}
+.btn.main{background:var(--orange);color:#fff}
+.btn svg{width:20px;height:20px}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgb(16 34 58/.25)}
+.phone{justify-self:center;width:min(300px,78vw);aspect-ratio:9/19.5;border-radius:42px;background:var(--ink);padding:11px;box-shadow:0 24px 50px rgb(16 34 58/.35);transform:rotate(3deg)}
+.slot{position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;background:linear-gradient(160deg,#5ec4ec,#2a9fd0);color:#fff}
+.slot video,.slot img,.slot iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+#loop-slot{width:100%;height:100%;border-radius:32px}
+.cast{position:absolute;left:0;right:0;bottom:-4px;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+.cast img{height:clamp(110px,15vw,200px);width:auto;margin:0 clamp(-14px,-1vw,-6px);filter:drop-shadow(0 8px 10px rgb(0 0 0/.25))}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(30px,4vw,52px);background:#2390c0}
+
+/* video */
+.video{background:var(--ink);color:#fff}
+.video .lead{color:#b9cde0}
+#video-slot{aspect-ratio:16/9;border-radius:20px;margin-top:22px;background:linear-gradient(135deg,#17324f,#0c1a2a)}
+
+/* about + how */
+.about p.big{font:700 clamp(21px,2.4vw,27px)/1.4 Nunito;max-width:58ch}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,28px);margin-top:34px}
+.how figure{margin:0}
+.how .slot{aspect-ratio:9/16;border-radius:22px;box-shadow:0 10px 24px rgb(16 34 58/.15)}
+.how figcaption{font:800 19px "Baloo 2";margin-top:12px}
+.how figcaption span{display:block;font:600 15.5px Nunito;color:var(--soft)}
+
+/* features */
+.features{background:var(--pale)}
+.flist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.feat{background:#fff;border-radius:18px;padding:20px;border:1px solid var(--line)}
+.feat svg{width:38px;height:38px;stroke:var(--teal);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
+.feat h3{font-size:20px}
+.feat p{margin:0;color:var(--soft);font-size:16px}
+
+/* heroes */
+.heroes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.hcard{border-radius:20px;padding:16px 10px 14px;text-align:center;background:linear-gradient(180deg,var(--pale),#fff);border:1px solid var(--line)}
+.hcard img{height:190px;width:auto;margin:0 auto 6px;filter:drop-shadow(0 8px 10px rgb(16 34 58/.18))}
+.hcard b{display:block;font:800 21px "Baloo 2"}
+.rar{display:inline-block;margin-top:4px;padding:2px 11px;border-radius:999px;font:800 13px Nunito;color:#fff}
+.r-common{background:#5f7d8c}.r-rare{background:#1f7fd1}.r-epic{background:#8a3fc4}.r-legendary{background:var(--orange)}
+
+/* screenshots */
+.shots{background:linear-gradient(180deg,var(--sky) 0,var(--deep) 100%);color:#fff}
+.shots .lead{color:#e7f6fd}
+.scroller{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 18px;margin-top:24px;scrollbar-width:thin}
+.scroller>div{flex:0 0 clamp(200px,24vw,260px);scroll-snap-align:start}
+.scroller .slot{aspect-ratio:9/16;border-radius:22px;background:rgb(255 255 255/.18);border:2px dashed rgb(255 255 255/.6)}
+.scroller .slot.filled{border:0;background:var(--ink);box-shadow:0 10px 24px rgb(16 34 58/.25)}
+#video-slot video{object-fit:contain;background:#000}
+.arrows{display:flex;gap:8px;justify-content:flex-end}
+.arrows button{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);font:800 22px Nunito;cursor:pointer}
+
+/* play */
+.play2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.pcard{border-radius:22px;padding:24px;border:2px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.pcard svg{width:44px;height:44px}
+.pcard .btn{align-self:flex-start;background:var(--ink);color:#fff;box-shadow:none}
+.note{color:var(--soft);font-weight:700;margin-top:16px}
+
+/* facts */
+.facts{background:var(--pale)}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;margin:26px 0 0}
+dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:800;color:var(--soft)}
+dd{margin:0;font-weight:700}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:30px;position:relative}
+.step{position:relative;padding:44px 16px 0 0}
+.step::before{content:"";position:absolute;top:12px;left:0;right:0;height:6px;background:var(--line)}
+.step::after{content:"";position:absolute;top:2px;left:0;width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid var(--line)}
+.step.now::before{background:linear-gradient(90deg,var(--orange) 40%,var(--line) 40%)}
+.step.now::after{border-color:var(--orange)}
+.step.goal::after{background:var(--orange);border-color:var(--orange)}
+.step .when{font:800 15px Nunito;color:var(--orange)}
+.step h3{font-size:21px;margin:.2em 0}
+.step p{color:var(--soft);font-size:15.5px;margin:0}
+.tag{display:inline-block;font:800 12px Nunito;padding:1px 8px;border-radius:999px;background:var(--pale);color:var(--soft);margin-left:4px;vertical-align:2px}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.member{text-align:center;padding:20px 10px;border-radius:20px;border:1px solid var(--line)}
+.av{width:76px;height:76px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font:800 28px "Baloo 2";color:#fff}
+.member b{display:block;font:800 18px/1.2 "Baloo 2"}
+.member span{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+.member small{display:block;font-size:14px;line-height:1.35;margin-top:8px}
+
+/* downloads + contact */
+.kit{background:var(--ink);color:#fff}
+.kit .lead{color:#b9cde0}
+.kitgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
+.kit ul{margin:.4em 0 1em;padding-left:1.2em;color:#d7e6f2}
+.kit a{color:#7fe0e6}
+.kit .btn{color:var(--ink)}
+.kit .btn.main{color:#fff}
+.contact div{padding:10px 0;border-bottom:1px solid rgb(255 255 255/.15)}
+.contact b{display:block;color:#9fb6ca;font-size:14px}
+footer{background:#0a1626;color:#9fb6ca;font-size:15px;padding:26px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+@media(max-width:980px){.flist{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.heroes{grid-template-columns:repeat(4,minmax(0,1fr))}.hcard img{height:150px}}
+@media(max-width:760px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr);text-align:center}
+ .sub{margin-inline:auto}.btns{justify-content:center}
+ .phone{width:min(230px,62vw);transform:none}
+ .how{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px}
+ .how figure{flex:0 0 min(62%,240px);scroll-snap-align:start}
+ .cast img{height:86px;margin:0 -5px}
+ .flist,.play2,dl,.kitgrid{grid-template-columns:minmax(0,1fr)}
+ .heroes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .road{grid-template-columns:minmax(0,1fr)}
+ .step{padding:0 0 22px 44px}
+ .step::before{top:0;bottom:0;left:10px;right:auto;width:6px;height:auto}
+ .step.now::before{background:linear-gradient(180deg,var(--orange) 40%,var(--line) 40%)}
+ .step::after{top:0}
+ .team{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bar nav a:not(.cta){display:none}
+}
+@media(max-width:420px){dl div{grid-template-columns:minmax(0,1fr);gap:2px}.cast img:nth-child(n+7){display:none}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+ <div class="wrap">
+  <a class="mark" href="#top">Whiskraft</a>
+  <nav aria-label="Sections">
+   <a href="#video">Video</a><a href="#heroes">Heroes</a><a href="#facts">Facts</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a><a href="#press">Press kit</a><a class="cta" href="#play">Play</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+ <div class="wrap">
+  <div>
+   <h1 id="logo-slot" data-slot="logo">Whiskraft</h1>
+   <p class="hook">Your finger is the wand.</p>
+   <p class="sub">Draw magic runes to strike monster waves, build streaks and collect eight wizard heroes. A one-hand magic battle game for iPhone and Android.</p>
+   <div class="btns">
+    <a class="btn main" href="#video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg>Watch the video</a>
+    <a class="btn" href="#play">Play the beta</a>
+    <a class="btn" href="#roadmap">Roadmap</a>
+   </div>
+  </div>
+  <div class="phone">
+   <div id="loop-slot" class="slot" data-slot="loop">
+    <video src="assets/media/hero-loop.mp4" poster="assets/media/hero-loop.jpg" autoplay muted loop playsinline aria-label="Whiskraft gameplay: drawing runes, streaks and spells"></video>
+   </div>
+  </div>
+ </div>
+ <div class="cast" id="cast"></div>
+</section>
+
+<section class="video" id="video">
+ <div class="wrap">
+  <div class="kicker">Gameplay</div>
+  <h2>See Whiskraft in action</h2>
+  <p class="lead">Real gameplay from the current test build.</p>
+  <div id="video-slot" class="slot" data-slot="video">
+   <video src="assets/media/trailer.mp4" poster="assets/media/trailer.jpg" controls preload="none" playsinline aria-label="Whiskraft gameplay video, 60 seconds">
+    <track kind="captions" src="assets/media/trailer.en.vtt" srclang="en" label="English">
+   </video>
+  </div>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="wrap">
+  <div class="kicker">About the game</div>
+  <h2>A magic battle game where drawing is the skill</h2>
+  <p class="big">Whiskraft is a mobile magic battle game where the player's finger is the wand. Monsters march toward the hero in waves, each one carrying a row of magic runes, and the player draws the same rune on the screen to strike it. Fast, clean drawing builds a streak that multiplies the score and fills a coin bag, while eight collectible wizard heroes, spells and magic items grow the game as players climb the map.</p>
+  <div class="how" id="how"></div>
+ </div>
+</section>
+
+<section class="features">
+ <div class="wrap">
+  <div class="kicker">Features</div>
+  <h2>Easy to learn. Just draw.</h2>
+  <div class="flist" id="features"></div>
+ </div>
+</section>
+
+<section id="heroes">
+ <div class="wrap">
+  <div class="kicker">The heroes</div>
+  <h2>Eight wizard heroes today, more in every update</h2>
+  <p class="lead">Every hero has its own spell, and each rank-up makes it stronger.</p>
+  <div class="heroes" id="herolist"></div>
+ </div>
+</section>
+
+<section class="shots" id="screens">
+ <div class="wrap">
+  <div class="kicker" style="color:#fff">Screenshots</div>
+  <h2>From the current build</h2>
+  <div class="scroller" id="scroller" tabindex="0" aria-label="Screenshots"></div>
+  <div class="arrows"><button type="button" id="prev" aria-label="Previous screenshot">‹</button><button type="button" id="next" aria-label="Next screenshot">›</button></div>
+ </div>
+</section>
+
+<section id="play">
+ <div class="wrap">
+  <div class="kicker">Play the beta</div>
+  <h2>Try Whiskraft on your phone</h2>
+  <div class="play2">
+   <div class="pcard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#10223a" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4"/></svg>
+    <h3>iPhone and iPad</h3>
+    <p>Install TestFlight from the App Store, then open the Whiskraft beta link on your iPhone or iPad.</p>
+    <a class="btn" href="https://testflight.apple.com/join/jeFAEEtT" target="_blank" rel="noopener" data-slot="testflight">Open in TestFlight</a>
+   </div>
+  </div>
+  <p class="note">The game needs an internet connection.</p>
+ </div>
+</section>
+
+<section class="facts" id="facts">
+ <div class="wrap">
+  <div class="kicker">Fact sheet</div>
+  <h2>Whiskraft at a glance</h2>
+  <dl id="factlist"></dl>
+ </div>
+</section>
+
+<section id="roadmap">
+ <div class="wrap">
+  <div class="kicker">Roadmap</div>
+  <h2>From tech test to global launch</h2>
+  <div class="road" id="road"></div>
+ </div>
+</section>
+
+<section class="features" id="team">
+ <div class="wrap">
+  <div class="kicker">The team</div>
+  <h2>Four people, one magic battle game</h2>
+  <p class="lead">Amazing Soul Games is an independent team based in Medellín, Colombia. Three of us shipped Warrior Rush together.</p>
+  <div class="team" id="teamlist"></div>
+ </div>
+</section>
+
+<section class="kit" id="press">
+ <div class="wrap">
+  <div class="kicker">Press kit</div>
+  <h2>Downloads and contact</h2>
+  <div class="kitgrid">
+   <div>
+    <p class="lead">Use these assets to write about Whiskraft.</p>
+    <ul>
+     <li>Eight hero portraits, full size, PNG with transparent backgrounds</li>
+     <li>Six screenshots, 1080 × 1920</li>
+     <li>Three gameplay clips, as MP4 and GIF</li>
+    </ul>
+    <a class="btn main" href="assets/whiskraft-press.zip" download>Press assets (zip)</a>
+    <a class="btn" href="assets/media/trailer.mp4" download="Whiskraft-gameplay.mp4">Gameplay video (MP4)</a>
+   </div>
+   <div class="contact">
+    <div><b>Press and business</b><a href="mailto:asgs.developer@gmail.com">asgs.developer@gmail.com</a></div>
+    <div><b>Privacy policy</b><a href="https://amazingsoulgames.github.io/whiskraft-legal/">amazingsoulgames.github.io/whiskraft-legal</a></div>
+    <div><b>Engine</b>Made with Unity</div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap"><span>© 2026 Amazing Soul Games</span><span>Made with Unity</span></div>
+</footer>
+
+<script>
+{
+const H=[["simple_cat","Whiskers","Common"],["freeze_fox","Glacius","Common"],["explorer_cat","Croakus","Rare"],["egyptian_cat","Sekhmet","Rare"],["black_cat","Hoshi","Epic"],["frog_wizard","Raiju","Epic"],["notsosimple_cat","Umbra","Legendary"],["void_frog","Nebulus","Legendary"]];
+document.getElementById('cast').innerHTML=H.map(([f,n])=>`<img src="assets/heroes/${f}.png" alt="" width="300" height="420">`).join('');
+document.getElementById('herolist').innerHTML=H.map(([f,n,r])=>`<div class="hcard"><img src="assets/heroes/${f}.png" alt="${n}" loading="lazy" width="300" height="420"><b>${n}</b><span class="rar r-${r.toLowerCase()}">${r}</span></div>`).join('');
+
+const how=[["draw","Draw the rune to strike","Each monster carries a row of runes. Draw the same rune to hit it."],["streak","Draw fast to build a streak","Fast, clean drawing keeps the streak alive. The streak multiplies the score and fills the coin bag."],["summon","Summon wizard heroes","Summon heroes, rank them up and take their spells into battle."]];
+document.getElementById('how').innerHTML=how.map(([k,t,d])=>`<figure><div class="slot" data-slot="gif-${k}"><video src="assets/media/clip-${k}.mp4" autoplay muted loop playsinline preload="metadata" aria-label="${t}"></video></div><figcaption>${t}<span>${d}</span></figcaption></figure>`).join('');
+
+const ic={
+ heroes:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
+ spells:'<path d="M4 20L14 10"/><path d="M15 3v3M18 6h3M15 9v0M19.5 3.5l-2 2"/><circle cx="15" cy="9" r="1.2"/>',
+ map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
+ hand:'<path d="M8 13V5.5a1.5 1.5 0 013 0V11"/><path d="M11 10V4.5a1.5 1.5 0 013 0V11"/><path d="M14 10.5V6a1.5 1.5 0 013 0v7.5c0 4-2.5 7-6.5 7S5 18 4.5 15.5l-1-3.5a1.5 1.5 0 012.8-1L8 13"/>',
+ free:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a4 4 0 018 0v2"/><path d="M10 13.5l2 2 3-4"/>',
+ cloud:'<path d="M7 18h10a4 4 0 00.5-8 6 6 0 00-11.4 1.6A3.3 3.3 0 007 18z"/>'};
+const feats=[["heroes","Collect magic heroes","Summon eight heroes: wizard cats, frogs, a turtle sage, a frost fox and a ferret."],["spells","Cast spells, use items","Throw fire, lightning and ice. Take potions and magic items into battle."],["map","Climb the map","Beat level after level in the Magic Forest. New powers open as you climb."],["hand","One hand, short levels","Portrait play that fits a quick break. Easy to learn: just draw."],["free","Free to play, fair ads","Rewarded videos give extra rewards, only when the player chooses to watch one."],["cloud","Cloud save, two languages","Progress is saved in the cloud. The game is in English and Spanish."]];
+document.getElementById('features').innerHTML=feats.map(([i,t,d])=>`<div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const shots=[["shot-1-streak","Streak X12: Electrifying, while Glacius casts"],["shot-2-fire-rain","Fire rain and a shield spell hit a wave of monsters"],["shot-3-one-stroke","One drawn stroke against a row of monsters with the same rune"],["shot-4-new-hero","A chest opens: new character, Glacius"],["shot-5-summon","The summon book opens"],["shot-6-victory","Victory after a level"]];
+document.getElementById('scroller').innerHTML=shots.map(([f,a])=>`<div><div class="slot filled" data-slot="${f}"><img src="assets/media/${f}.jpg" alt="${a}" loading="lazy" width="720" height="1280"></div></div>`).join('');
+const sc=document.getElementById('scroller');
+const step=d=>sc.scrollBy({left:d*(sc.firstElementChild.offsetWidth+16),behavior:'smooth'});
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+sc.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+
+const facts=[["Developer","Amazing Soul Games (independent team)"],["Based in","Medellín, Colombia"],["Team","4 people"],["Engine","Unity 6"],["Platforms","iOS, Android"],["Status","In beta on TestFlight and a Google Play test track."],["Languages","English, Spanish"],["Business model","Free to play. Rewarded ads only when the player chooses."],["Global launch","Q4 2027 (planned)"],["Contact","asgs.developer@gmail.com"]];
+document.getElementById('factlist').innerHTML=facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+
+const road=[["Now – Feb 2027","Stage 1: tech test","A closed tech test in December. An open test in the Philippines and Mexico in January. January to March: the shop and daily missions.","now"],["Mar – Jun 2027","Stage 2: retention","Poland, Denmark and the Netherlands. iOS joins.","planned"],["Jul – Sep 2027","Stage 3: revenue","The UK and Germany. Live-ops events and new chapters.","planned"],["Q4 2027","Global launch","iOS and Android, worldwide.","goal"]];
+document.getElementById('road').innerHTML=road.map(([w,t,d,c])=>`<div class="step ${c==='now'?'now':c==='goal'?'goal':''}"><div class="when">${w}${c==='now'?' <span class="tag">now</span>':''}${c==='planned'||c==='goal'?' <span class="tag">planned</span>':''}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const team=[["Juan Pablo Urango Vitola","Lead developer, co-founder","#0b8b95","14+ years in mobile development. Warrior Rush."],["Jorge Castaño","Producer and designer, co-founder","#f2720c","Former game producer at Tripledot, on Woodoku. Warrior Rush."],["Daniel Escorce","Game designer, co-founder","#1f7fd1","Producer on Animation Throwdown. Warrior Rush."],["Santiago Bañol","Art director, Forja Studios","#10223a","Illustrator and animator. Forja Studios has worked with DC, Harry Potter, DeNA, Jurassic World Alive, JOGO, Jam City and Disney Emoji."]];
+const ini=n=>n.split(' ').filter(w=>/^[A-ZÁÉÍÓÚÑ]/.test(w)).slice(0,2).map(w=>w[0]).join('');
+document.getElementById('teamlist').innerHTML=team.map(([n,r,c,x])=>`<div class="member"><div class="av" style="background:${c}">${ini(n)}</div><b>${n}</b><span>${r}</span><small>${x}</small></div>`).join('');
+
+// A store card shows only when its link is filled in; with no link at all, the whole Play section and its buttons hide.
+const play=document.getElementById('play');
+const links=[...play.querySelectorAll('a[data-slot]')];
+links.forEach(a=>{if(a.getAttribute('href')==='#')a.closest('.pcard').hidden=true});
+if(links.every(a=>a.getAttribute('href')==='#')){play.hidden=true;document.querySelectorAll('a[href="#play"]').forEach(a=>a.hidden=true)}
+}
+</script>
+</body>
+</html>
